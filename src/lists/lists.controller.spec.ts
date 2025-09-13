@@ -1,5 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ListsController } from './lists.controller';
+import { ListsService } from './lists.service';
+import { getModelToken } from '@nestjs/mongoose';
 
 describe('ListsController', () => {
   let controller: ListsController;
@@ -7,6 +9,13 @@ describe('ListsController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [ListsController],
+      providers: [
+        ListsService,
+        {
+          provide: getModelToken('List'),
+          useValue: {},
+        },
+      ],
     }).compile();
 
     controller = module.get<ListsController>(ListsController);

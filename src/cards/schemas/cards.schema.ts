@@ -3,16 +3,16 @@ import { Document, Types } from 'mongoose';
 
 @Schema({ timestamps: true })
 export class Card {
-  @Prop({ required: true })
+  @Prop({ type: String, required: true })
   title: string;
 
-  @Prop()
+  @Prop({ type: String })
   description?: string;
 
   @Prop({ type: Types.ObjectId, ref: 'List', required: true })
   listId: Types.ObjectId;
 
-  @Prop({ required: true })
+  @Prop({ type: Number, required: true })
   position: number;
 }
 
