@@ -1,22 +1,41 @@
-import { Controller, Get, Post, Body, Param } from '@nestjs/common';
+import { Controller, Post, Get, Param, Body } from '@nestjs/common';
 import { BoardsService } from './boards.service';
+import { CreateBoardDto } from './dto/create-board.dto';
+import { ApiTags, ApiResponse } from '@nestjs/swagger';
+import { BoardResponseDto } from './dto/get-board.dto';
 
+@ApiTags('boards')
 @Controller('boards')
 export class BoardsController {
   constructor(private readonly boardsService: BoardsService) {}
 
   @Post()
-  async create(@Body('name') name: string) {
-    return this.boardsService.create(name);
+  @ApiResponse({
+    status: 201,
+    description: 'Board created',
+    type: BoardResponseDto,
+  })
+  create(@Body() createBoardDto: CreateBoardDto) {
+    return this.boardsService.create(createBoardDto.name);
   }
 
   @Get()
-  async findAll() {
+  @ApiResponse({
+    status: 200,
+    description: 'List of boards',
+    type: [BoardResponseDto],
+  })
+  findAll() {
     return this.boardsService.findAll();
   }
 
   @Get(':id')
-  async findOne(@Param('id') id: string) {
+  @ApiResponse({
+    status: 200,
+    description: 'Single board',
+    type: BoardResponseDto,
+  })
+  findOne(@Param('id') id: string) {
     return this.boardsService.findOne(id);
   }
 }
