@@ -1,22 +1,36 @@
-import { Controller, Post, Get, Body, Param } from '@nestjs/common';
+import { Controller, Post, Get, Param, Body } from '@nestjs/common';
 import { CardsService } from './cards.service';
+import { CreateCardDto } from './dto/create-card.dto';
+import { ApiTags, ApiResponse } from '@nestjs/swagger';
+import { CardResponseDto } from './dto/card-response.dto';
 
+@ApiTags('cards')
 @Controller('cards')
 export class CardsController {
   constructor(private readonly cardsService: CardsService) {}
 
   @Post()
-  async create(
-    @Body('title') title: string,
-    @Body('listId') listId: string,
-    @Body('position') position: number,
-    @Body('description') description?: string,
-  ) {
-    return this.cardsService.create(title, listId, position, description);
+  @ApiResponse({
+    status: 201,
+    description: 'Card created',
+    type: CardResponseDto,
+  })
+  create(@Body() createCardDto: CreateCardDto) {
+    return this.cardsService.create(
+      createCardDto.title,
+      createCardDto.listId,
+      createCardDto.position,
+      createCardDto.description,
+    );
   }
 
   @Get('list/:listId')
-  async findByList(@Param('listId') listId: string) {
+  @ApiResponse({
+    status: 200,
+    description: 'Cards in a list',
+    type: [CardResponseDto],
+  })
+  findByList(@Param('listId') listId: string) {
     return this.cardsService.findByList(listId);
   }
 }
