@@ -1,0 +1,228 @@
+openapi: 3.0.0
+paths:
+  /boards:
+    post:
+      operationId: BoardsController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBoardDto"
+      responses:
+        "201":
+          description: Board created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BoardResponseDto"
+      tags: &a1
+        - boards
+    get:
+      operationId: BoardsController_findAll
+      parameters: []
+      responses:
+        "200":
+          description: List of boards
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BoardResponseDto"
+      tags: *a1
+  /boards/{id}:
+    get:
+      operationId: BoardsController_findOne
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Single board
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BoardResponseDto"
+      tags: *a1
+  /lists:
+    post:
+      operationId: ListsController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateListDto"
+      responses:
+        "201":
+          description: List created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListResponseDto"
+      tags: &a2
+        - lists
+  /lists/board/{boardId}:
+    get:
+      operationId: ListsController_findByBoard
+      parameters:
+        - name: boardId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Lists in a board
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ListResponseDto"
+      tags: *a2
+  /cards:
+    post:
+      operationId: CardsController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCardDto"
+      responses:
+        "201":
+          description: Card created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardResponseDto"
+      tags: &a3
+        - cards
+  /cards/list/{listId}:
+    get:
+      operationId: CardsController_findByList
+      parameters:
+        - name: listId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Cards in a list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CardResponseDto"
+      tags: *a3
+info:
+  title: Trelloso API
+  description: API for Trello-like application
+  version: "1.0"
+  contact: {}
+tags: []
+servers: []
+components:
+  schemas:
+    CreateBoardDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Project X
+          description: Name of the board
+      required:
+        - name
+    BoardResponseDto:
+      type: object
+      properties:
+        _id:
+          type: string
+        name:
+          type: string
+        lists:
+          description: Array of list IDs
+          type: array
+          items:
+            type: string
+      required:
+        - _id
+        - name
+        - lists
+    CreateListDto:
+      type: object
+      properties:
+        title:
+          type: string
+          example: To Do
+          description: Title of the list
+        boardId:
+          type: string
+          example: 64f0...
+          description: ID of the parent board
+      required:
+        - title
+        - boardId
+    ListResponseDto:
+      type: object
+      properties:
+        _id:
+          type: string
+        title:
+          type: string
+        boardId:
+          type: string
+      required:
+        - _id
+        - title
+        - boardId
+    CreateCardDto:
+      type: object
+      properties:
+        title:
+          type: string
+          example: Task 1
+          description: Title of the card
+        description:
+          type: string
+          example: Optional description
+        listId:
+          type: string
+          example: 64f1...
+          description: ID of the parent list
+        position:
+          type: number
+          example: 1
+          description: Position in the list
+      required:
+        - title
+        - listId
+        - position
+    CardResponseDto:
+      type: object
+      properties:
+        _id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        listId:
+          type: string
+        position:
+          type: number
+      required:
+        - _id
+        - title
+        - listId
+        - position

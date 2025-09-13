@@ -2,6 +2,8 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
+import { writeFileSync } from 'node:fs';
+import { stringify } from 'yaml';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -19,6 +21,15 @@ async function bootstrap() {
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
+
+  try {
+    const generatedYaml = stringify(document, { indent: 2 });
+    writeFileSync('./swagger.yaml', generatedYaml, 'utf8');
+    console.log('swagger.yaml generated successfully!');
+  } catch (err) {
+    console.error('Error when generating swagger.yaml:', err);
+  }
+
   SwaggerModule.setup('api', app, document);
 
   await app.listen(process.env.PORT || 3000);
