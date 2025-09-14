@@ -22,6 +22,9 @@ export class CardsService {
   }
 
   async findByList(listId: string): Promise<Card[]> {
-    return this.cardModel.find({ listId }).sort({ position: 1 }).exec();
+    return this.cardModel
+      .find({ listId: new Types.ObjectId(listId) })
+      .sort({ position: 1 })
+      .exec();
   }
 }

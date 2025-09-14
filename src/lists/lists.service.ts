@@ -15,6 +15,6 @@ export class ListsService {
   }
 
   async findByBoard(boardId: string): Promise<List[]> {
-    return this.listModel.find({ boardId }).exec();
+    return this.listModel.find({ boardId: new Types.ObjectId(boardId) }).exec();
   }
 }
