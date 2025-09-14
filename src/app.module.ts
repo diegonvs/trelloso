@@ -4,6 +4,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { BoardsModule } from './boards/boards.module';
 import { ListsModule } from './lists/lists.module';
 import { CardsModule } from './cards/cards.module';
+import { CacheService } from './cache.service';
 
 @Module({
   imports: [
@@ -19,5 +20,7 @@ import { CardsModule } from './cards/cards.module';
     ListsModule,
     CardsModule,
   ],
+  providers: [CacheService],
+  exports: [CacheService],
 })
 export class AppModule {}
