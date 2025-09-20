@@ -20,9 +20,12 @@ pnpm ts-node scripts/seed-full.ts
 
 # 2️⃣ Exportar IDs do JSON como variáveis de ambiente
 echo "Exporting seed IDs..."
-export BOARDS=$(jq -c '.boards' load-tests/seed-ids.json)
-export LISTS=$(jq -c '.lists' load-tests/seed-ids.json)
-export CARDS=$(jq -c '.cards' load-tests/seed-ids.json)
+BOARDS=$(jq -c '.boards' load-tests/seed-ids.json)
+LISTS=$(jq -c '.lists' load-tests/seed-ids.json)
+CARDS=$(jq -c '.cards' load-tests/seed-ids.json)
+echo "BOARDS: $BOARDS"
+echo "LISTS: $LISTS"
+echo "CARDS: $CARDS"
 
 # 3️⃣ Rodar scripts k6 com dashboard web e export HTML
 echo "Running k6 load tests..."
@@ -36,7 +39,11 @@ for script in boards lists cards; do
   # Rodar k6 com dashboard web e exportar para HTML
   K6_WEB_DASHBOARD=true \
   K6_WEB_DASHBOARD_EXPORT="$HTML_REPORT" \
-  k6 run "load-tests/${script}.js" --out "json=${JSON_REPORT}"
+  k6 run \
+    --env BOARDS="$BOARDS" \
+    --env LISTS="$LISTS" \
+    --env CARDS="$CARDS" \
+    "load-tests/${script}.js" --out "json=${JSON_REPORT}"
 
   echo "Reports generated: JSON -> $JSON_REPORT, HTML -> $HTML_REPORT"
 done
