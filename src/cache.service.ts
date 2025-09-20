@@ -1,12 +1,18 @@
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import Redis from 'ioredis';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 @Injectable()
 export class CacheService implements OnModuleInit, OnModuleDestroy {
   private client: Redis;
 
   onModuleInit() {
-    this.client = new Redis({ host: 'localhost', port: 6379 });
+    this.client = new Redis({
+      host: process.env.REDIS_HOST,
+      port: parseInt(process.env.REDIS_PORT as string),
+    });
   }
 
   async onModuleDestroy() {
