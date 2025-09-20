@@ -1,7 +1,7 @@
 # compiled output
-/dist
-/node_modules
-/build
+trelloso-backend/dist
+trelloso-backend/node_modules
+trelloso-backend/build
 
 # Logs
 logs
